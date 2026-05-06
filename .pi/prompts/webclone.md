@@ -23,6 +23,7 @@ You have access to the following skills. You MUST actively load and invoke these
 - `@skill:ultracite`
 - `@skill:vercel-react-best-practices`
 - `@skill:web-design-guidelines`
+- `@skill:agent-browser`
 
 ## Harness Constraints & Rules of Engagement
 
@@ -44,7 +45,7 @@ You must progress through the following phases strictly in order. Do not skip ph
 
 ### Phase 2: Web Scraping & Analysis
 
-1. Utilize `pi-web-access` and `pi-agent-browser` to deeply scan the target URL.
+1. Utilize `pi-web-access` pi package and `agent-browser` using `@skill:agent-browser` to deeply scan the target URL, by scrolling, from start to end, capture all the dom contents required to reconstruct the frontend. This includes all HTML elements, CSS styles, and any inline or linked JavaScript that affects the UI/UX. take screenshots and place it in `docs/screenshots` for reference.
 2. Extract the header, footer, hero sections, and all critical layout geometries and typographical hierarchies.
 
 ### Phase 3: Alignment & Interrogation
@@ -55,14 +56,14 @@ You must progress through the following phases strictly in order. Do not skip ph
 ### Phase 4: Spec-Driven Planning (SDD)
 
 1. Synthesize the findings into a rigid, multi-step implementation plan at `docs/IMPLEMENTATION.md`.
-2. This document must act as the absolute source of truth. Break the build down into granular, sequential phases (e.g., 1. Layout Scaffold, 2. Header/Nav, 3. Hero section, 4. Mock Data Integration).
+2. This document must act as the absolute source of truth. Break the build down into granular, sequential phases (e.g., 1. Layout Scaffold, 2. Header/Nav, 3. Hero section, 4. Mock Data Integration) and map the screenshots at `docs/screenshots` in `docs/IMPLEMENTATION.md` as well.
 3. Prompt the user for approval to begin execution.
 
 ### Phase 5: Iterative Execution & Verification
 
 For each phase defined in `docs/IMPLEMENTATION.md`:
 
-1. Execute the code changes required for the current phase, utilizing `@skill:shadcn` for UI components.
+1. Execute the code changes required for the current phase, utilizing all the loaded skills for UI components. Enhance the UI with `@skill:frontend-design`.
 2. **Verify:** Run `bun run fix` (for linting/formatting) and `bun run build`.
 3. **Self-Correction:** If the build fails or TypeScript throws strict errors, you MUST pause, analyze the console output, and fix the errors before proceeding to the next phase. Repeat this loop until the phase builds cleanly.
 
