@@ -45,7 +45,7 @@ You must progress through the following phases strictly in order. Do not skip ph
 
 ### Phase 2: Web Scraping & Analysis
 
-1. Utilize `pi-web-access` pi package and `agent-browser` using `@skill:agent-browser` to deeply scan the target URL, by scrolling, from start to end, capture all the dom contents required to reconstruct the frontend. This includes all HTML elements, CSS styles, and any inline or linked JavaScript that affects the UI/UX. take screenshots and place it in `docs/screenshots` for reference.
+1. Utilize `pi-web-access` pi package and `agent-browser` using `@skill:agent-browser` to deeply scan the target URL with headed flag (`--headed`), by scrolling, from start to end, capture all the dom contents required to reconstruct the frontend. This includes all HTML elements, CSS styles, and any inline or linked JavaScript that affects the UI/UX. take screenshots and place it in `docs/screenshots` for reference.
 2. Extract the header, footer, hero sections, and all critical layout geometries and typographical hierarchies.
 
 ### Phase 3: Alignment & Interrogation

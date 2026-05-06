@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This repository is organized around a single CLI harness built on top of the pi.dev tooling.
 
-## Getting Started
+**Key points**
 
-First, run the development server:
+- **Single CLI harness:** Operate the system via the `pi.dev` CLI. The CLI is the canonical entrypoint for starting agents, orchestration, and lifecycle management — not the Next.js app.
+- **Frontend agent autonomy:** The frontend agent (launched from the CLI) autonomously clones and prepares target repositories and local workspaces. Cloning and workspace orchestration are performed by the agent process, not by the Next.js UI.
+- **Next.js role:** The Next.js app in this repo provides a developer-facing UI and debugging surface only. It is optional for agent operation and does not handle repository cloning or agent orchestration.
+
+## Quick start (CLI-first)
+
+- Install or expose the `pi.dev` CLI according to your local setup.
+- Start the CLI harness to run the frontend agent and orchestrator (see your local `pi.dev` docs or toolkit for exact subcommands).
+
+If you want to launch only the UI for local inspection, run the usual Next.js dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# or pnpm/yarn equivalent
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+But remember: the single source of truth for runtime behavior and autonomous cloning is the `pi.dev` CLI and the agents it starts.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it works (short)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `pi.dev` CLI starts the harness and spawns the frontend agent.
+- The frontend agent autonomously clones repositories, sets up local workspaces, and executes tasks.
+- The Next.js UI connects to the running agent(s) to display status, logs, and controls.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For more details on `pi.dev` usage, see the pi.dev documentation or your project's `docs/` folder.
